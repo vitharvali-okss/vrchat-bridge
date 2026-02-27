@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Play Bridge</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+</head>
+<body>
+  <script>
+    // Simple bridge: read ?src=<encoded-url> and redirect to it.
+    (function(){
+      const params = new URLSearchParams(window.location.search);
+      const src = params.get('src');
+      if (!src) {
+        document.body.innerHTML = '<p>No video URL provided. Use ?src=encoded_url</p>';
+        return;
+      }
+      try {
+        const url = decodeURIComponent(src);
+        // Basic validation: must be http/https
+        if (!/^https?:\/\//i.test(url)) {
+          document.body.innerHTML = '<p>Invalid URL scheme. Use http:// or https://</p>';
+          return;
+        }
+        // Redirect the webpanel to the media URL (location.replace avoids back history).
+        location.replace(url);
+      } catch(e) {
+        document.body.innerHTML = '<p>Bad URL encoding.</p>';
+      }
+    })();
+  </script>
+</body>
+</html>
